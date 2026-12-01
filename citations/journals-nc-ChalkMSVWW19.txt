@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/ChalkMSVWW19,
+  author = {Cameron T. Chalk and Eric Martinez and Robert Schweller and Luis Vega and Andrew Winslow and Tim Wylie},
+  title = {{Optimal staged self-assembly of linear assemblies}},
+  journal = {Natural Computing},
+  year = {2019},
+  volume = {18},
+  number = {3},
+  pages = {527--548},
+  url = {https://dblp.org/rec/journals/nc/ChalkMSVWW19}
+}

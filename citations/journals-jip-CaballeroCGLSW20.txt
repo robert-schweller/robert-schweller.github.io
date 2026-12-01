@@ -1,0 +1,9 @@
+@article{DBLP:journals/jip/CaballeroCGLSW20,
+  author = {David Caballero and Angel A. Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Hardness of Reconfiguring Robot Swarms with Uniform External Control in Limited Directions}},
+  journal = {Journal of Information Processing},
+  year = {2020},
+  volume = {28},
+  pages = {782--790},
+  url = {https://dblp.org/rec/journals/jip/CaballeroCGLSW20}
+}

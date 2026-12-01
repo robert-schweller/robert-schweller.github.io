@@ -1,0 +1,10 @@
+@article{DBLP:journals/algorithmica/CantuLSW21,
+  author = {Angel A. Cantu and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Covert Computation in Self-Assembled Circuits}},
+  journal = {Algorithmica},
+  year = {2021},
+  volume = {83},
+  number = {2},
+  pages = {531--552},
+  url = {https://dblp.org/rec/journals/algorithmica/CantuLSW21}
+}

@@ -1,0 +1,10 @@
+@article{DBLP:journals/algorithmica/ChalkMSVWW18,
+  author = {Cameron T. Chalk and Eric Martinez and Robert Schweller and Luis Vega and Andrew Winslow and Tim Wylie},
+  title = {{Optimal Staged Self-Assembly of General Shapes}},
+  journal = {Algorithmica},
+  year = {2018},
+  volume = {80},
+  number = {4},
+  pages = {1383--1409},
+  url = {https://dblp.org/rec/journals/algorithmica/ChalkMSVWW18}
+}

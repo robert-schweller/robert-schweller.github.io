@@ -1,0 +1,5 @@
+@unpublished{GaoHRAID,
+  author = {Yan Gao and Zhichun Li and Robert Schweller and Yan Chen},
+  title = {{HRAID: a High-speed Router based Anomaly/Intrusion Detection System}},
+  note = {Unpublished manuscript}
+}

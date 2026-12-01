@@ -1,0 +1,6 @@
+@phdthesis{Schweller2007Dissertation,
+  author = {Robert Schweller},
+  title = {{Complexities for the Design of Self-Assembly Systems}},
+  school = {Northwestern University},
+  year = {2007}
+}

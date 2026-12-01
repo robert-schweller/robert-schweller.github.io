@@ -1,0 +1,10 @@
+@article{DBLP:journals/algorithmica/SchwellerWW19,
+  author = {Robert Schweller and Andrew Winslow and Tim Wylie},
+  title = {{Nearly Constant Tile Complexity for any Shape in Two-Handed Tile Assembly}},
+  journal = {Algorithmica},
+  year = {2019},
+  volume = {81},
+  number = {8},
+  pages = {3114--3135},
+  url = {https://dblp.org/rec/journals/algorithmica/SchwellerWW19}
+}

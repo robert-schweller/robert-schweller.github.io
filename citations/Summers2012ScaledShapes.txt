@@ -1,0 +1,9 @@
+@article{Summers2012ScaledShapes,
+  author = {Scott M. Summers},
+  title = {{Reducing Tile Complexity for the Self-Assembly of Scaled Shapes Through Temperature Programming}},
+  journal = {Algorithmica},
+  year = {2012},
+  volume = {63},
+  number = {1},
+  pages = {117--136}
+}

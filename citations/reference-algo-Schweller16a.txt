@@ -1,0 +1,9 @@
+@incollection{DBLP:reference/algo/Schweller16a,
+  author = {Robert Schweller},
+  title = {{Self-Assembly of Squares and Scaled Shapes}},
+  booktitle = {Encyclopedia of Algorithms},
+  year = {2016},
+  pages = {1922--1925},
+  publisher = {Springer},
+  url = {https://dblp.org/rec/reference/algo/Schweller16a}
+}

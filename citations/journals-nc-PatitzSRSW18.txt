@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/PatitzSRSW18,
+  author = {Matthew J. Patitz and Robert Schweller and Trent A. Rogers and Scott M. Summers and Andrew Winslow},
+  title = {{Resiliency to multiple nucleation in temperature-1 self-assembly}},
+  journal = {Natural Computing},
+  year = {2018},
+  volume = {17},
+  number = {1},
+  pages = {31--46},
+  url = {https://dblp.org/rec/journals/nc/PatitzSRSW18}
+}

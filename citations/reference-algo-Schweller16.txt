@@ -1,0 +1,9 @@
+@incollection{DBLP:reference/algo/Schweller16,
+  author = {Robert Schweller},
+  title = {{Combinatorial Optimization and Verification in Self-Assembly}},
+  booktitle = {Encyclopedia of Algorithms},
+  year = {2016},
+  pages = {347--349},
+  publisher = {Springer},
+  url = {https://dblp.org/rec/reference/algo/Schweller16}
+}

@@ -1,0 +1,9 @@
+@article{DBLP:journals/jcss/CaballeroGSW23,
+  author = {David Caballero and Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Complexity of verification in self-assembly with prebuilt assemblies}},
+  journal = {Journal of Computer and System Sciences},
+  year = {2023},
+  volume = {136},
+  pages = {1--16},
+  url = {https://dblp.org/rec/journals/jcss/CaballeroGSW23}
+}

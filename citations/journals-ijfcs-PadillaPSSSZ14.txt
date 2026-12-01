@@ -1,0 +1,10 @@
+@article{DBLP:journals/ijfcs/PadillaPSSSZ14,
+  author = {Jennifer E. Padilla and Matthew J. Patitz and Robert T. Schweller and Nadrian C. Seeman and Scott M. Summers and Xingsi Zhong},
+  title = {{Asynchronous signal Passing for Tile Self-assembly: Fuel Efficient Computation and Efficient assembly of Shapes}},
+  journal = {International Journal of Foundations of Computer Science},
+  year = {2014},
+  volume = {25},
+  number = {4},
+  pages = {459--488},
+  url = {https://dblp.org/rec/journals/ijfcs/PadillaPSSSZ14}
+}

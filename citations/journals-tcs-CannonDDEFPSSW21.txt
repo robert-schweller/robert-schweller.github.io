@@ -1,0 +1,9 @@
+@article{DBLP:journals/tcs/CannonDDEFPSSW21,
+  author = {Sarah Cannon and Erik D. Demaine and Martin L. Demaine and Sarah Eisenstat and David Furcy and Matthew J. Patitz and Robert Schweller and Scott M. Summers and Andrew Winslow},
+  title = {{On the effects of hierarchical self-assembly for reducing program-size complexity}},
+  journal = {Theoretical Computer Science},
+  year = {2021},
+  volume = {894},
+  pages = {50--78},
+  url = {https://dblp.org/rec/journals/tcs/CannonDDEFPSSW21}
+}

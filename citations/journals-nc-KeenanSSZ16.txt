@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/KeenanSSZ16,
+  author = {Alexandra Keenan and Robert Schweller and Michael Sherman and Xingsi Zhong},
+  title = {{Fast arithmetic in algorithmic self-assembly}},
+  journal = {Natural Computing},
+  year = {2016},
+  volume = {15},
+  number = {1},
+  pages = {115--128},
+  url = {https://dblp.org/rec/journals/nc/KeenanSSZ16}
+}

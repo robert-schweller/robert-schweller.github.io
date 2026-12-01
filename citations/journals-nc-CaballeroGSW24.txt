@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/CaballeroGSW24,
+  author = {David Caballero and Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Verification and computation in restricted Tile Automata}},
+  journal = {Natural Computing},
+  year = {2024},
+  volume = {23},
+  number = {2},
+  pages = {387--405},
+  url = {https://dblp.org/rec/journals/nc/CaballeroGSW24}
+}

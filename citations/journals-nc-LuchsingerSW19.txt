@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/LuchsingerSW19,
+  author = {Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Self-assembly of shapes at constant scale using repulsive forces}},
+  journal = {Natural Computing},
+  year = {2019},
+  volume = {18},
+  number = {1},
+  pages = {93--105},
+  url = {https://dblp.org/rec/journals/nc/LuchsingerSW19}
+}

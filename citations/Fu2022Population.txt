@@ -1,0 +1,7 @@
+@inproceedings{Fu2022Population,
+  author = {Bin Fu and Timothy Gomez and Elise Grizzell and Andrew Rodriguez and Robert Schweller and Tim Wylie},
+  title = {{Reachability in Population Protocols is PSPACE-Complete}},
+  booktitle = {Japan Conference on Discrete and Computational Geometry, Graphs, and Games},
+  year = {2022},
+  note = {Short abstract}
+}

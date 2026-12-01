@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/SchwellerWW19,
+  author = {Robert Schweller and Andrew Winslow and Tim Wylie},
+  title = {{Verification in staged tile self-assembly}},
+  journal = {Natural Computing},
+  year = {2019},
+  volume = {18},
+  number = {1},
+  pages = {107--117},
+  url = {https://dblp.org/rec/journals/nc/SchwellerWW19}
+}

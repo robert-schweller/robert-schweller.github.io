@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/CaballeroCGLSW21,
+  author = {David Caballero and Angel A. Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Fast reconfiguration of robot swarms with uniform control signals}},
+  journal = {Natural Computing},
+  year = {2021},
+  volume = {20},
+  number = {4},
+  pages = {659--669},
+  url = {https://dblp.org/rec/journals/nc/CaballeroCGLSW21}
+}

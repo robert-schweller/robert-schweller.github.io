@@ -1,0 +1,10 @@
+@article{DBLP:journals/siamcomp/AggarwalCGKES05,
+  author = {Gagan Aggarwal and Qi Cheng and Michael H. Goldwasser and Ming-Yang Kao and Pablo Moisset de Espanés and Robert T. Schweller},
+  title = {{Complexities for Generalized Models of Self-Assembly}},
+  journal = {SIAM J. Comput.},
+  year = {2005},
+  volume = {34},
+  number = {6},
+  pages = {1493--1515},
+  url = {https://dblp.org/rec/journals/siamcomp/AggarwalCGKES05}
+}

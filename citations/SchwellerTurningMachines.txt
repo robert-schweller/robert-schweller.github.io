@@ -1,0 +1,5 @@
+@unpublished{SchwellerTurningMachines,
+  author = {Robert Schweller},
+  title = {{Turning Machines, Nubots, and Amoebots}},
+  note = {Chapter in preparation for The Art of Molecular Programming}
+}

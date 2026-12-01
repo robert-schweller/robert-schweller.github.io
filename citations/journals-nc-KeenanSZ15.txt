@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/KeenanSZ15,
+  author = {Alexandra Keenan and Robert Schweller and Xingsi Zhong},
+  title = {{Exponential replication of patterns in the signal tile assembly model}},
+  journal = {Natural Computing},
+  year = {2015},
+  volume = {14},
+  number = {2},
+  pages = {265--278},
+  url = {https://dblp.org/rec/journals/nc/KeenanSZ15}
+}

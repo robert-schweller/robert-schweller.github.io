@@ -1,0 +1,10 @@
+@article{DBLP:journals/ton/SchwellerLCGGZDKM07,
+  author = {Robert T. Schweller and Zhichun Li and Yan Chen and Yan Gao and Ashish Gupta and Yin Zhang and Peter A. Dinda and Ming-Yang Kao and Gokhan Memik},
+  title = {{Reversible sketches: enabling monitoring and analysis over high-speed data streams}},
+  journal = {IEEE/ACM Transactions on Networking},
+  year = {2007},
+  volume = {15},
+  number = {5},
+  pages = {1059--1072},
+  url = {https://dblp.org/rec/journals/ton/SchwellerLCGGZDKM07}
+}

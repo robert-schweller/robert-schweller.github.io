@@ -1,0 +1,10 @@
+@article{DBLP:journals/nc/CaballeroCGLSW25,
+  author = {David Caballero and Angel A. Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Uniform robot relocation is hard in only two directions even without obstacles}},
+  journal = {Natural Computing},
+  year = {2025},
+  volume = {24},
+  number = {1},
+  pages = {3--16},
+  url = {https://dblp.org/rec/journals/nc/CaballeroCGLSW25}
+}

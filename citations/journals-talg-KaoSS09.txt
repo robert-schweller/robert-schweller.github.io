@@ -1,0 +1,10 @@
+@article{DBLP:journals/talg/KaoSS09,
+  author = {Ming-Yang Kao and Manan Sanghi and Robert T. Schweller},
+  title = {{Randomized fast design of short DNA words}},
+  journal = {ACM Transactions on Algorithms},
+  year = {2009},
+  volume = {5},
+  number = {4},
+  pages = {43:1--43:24},
+  url = {https://dblp.org/rec/journals/talg/KaoSS09}
+}

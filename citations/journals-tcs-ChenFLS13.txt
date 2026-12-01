@@ -1,0 +1,9 @@
+@article{DBLP:journals/tcs/ChenFLS13,
+  author = {Zhixiang Chen and Bin Fu and Yang Liu and Robert Schweller},
+  title = {{On testing monomials in multivariate polynomials}},
+  journal = {Theoretical Computer Science},
+  year = {2013},
+  volume = {497},
+  pages = {39--54},
+  url = {https://dblp.org/rec/journals/tcs/ChenFLS13}
+}

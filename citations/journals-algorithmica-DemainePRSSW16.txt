@@ -1,0 +1,10 @@
+@article{DBLP:journals/algorithmica/DemainePRSSW16,
+  author = {Erik D. Demaine and Matthew J. Patitz and Trent A. Rogers and Robert T. Schweller and Scott M. Summers and Damien Woods},
+  title = {{The Two-Handed Tile Assembly Model is not Intrinsically Universal}},
+  journal = {Algorithmica},
+  year = {2016},
+  volume = {74},
+  number = {2},
+  pages = {812--850},
+  url = {https://dblp.org/rec/journals/algorithmica/DemainePRSSW16}
+}

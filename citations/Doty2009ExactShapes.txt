@@ -1,0 +1,7 @@
+@inproceedings{Doty2009ExactShapes,
+  author = {David Doty},
+  title = {{Randomized Self-Assembly for Exact Shapes}},
+  booktitle = {50th Annual IEEE Symposium on Foundations of Computer Science},
+  year = {2009},
+  pages = {85--94}
+}

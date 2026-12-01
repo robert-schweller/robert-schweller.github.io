@@ -1,0 +1,10 @@
+@article{DBLP:journals/algorithmica/CaballeroGSW23,
+  author = {David Caballero and Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Unique Assembly Verification in Two-Handed Self-Assembly}},
+  journal = {Algorithmica},
+  year = {2023},
+  volume = {85},
+  number = {8},
+  pages = {2427--2453},
+  url = {https://dblp.org/rec/journals/algorithmica/CaballeroGSW23}
+}
