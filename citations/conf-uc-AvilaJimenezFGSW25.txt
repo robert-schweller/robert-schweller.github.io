@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/AvilaJimenezFGSW25,
+  author = {Aberto Avila-Jimenez and Bin Fu and Elise Grizzell and Robert Schweller and Tim Wylie},
+  title = {{Reachability in Interactive Chemical Reaction Networks}},
+  booktitle = {UCNC},
+  year = {2025},
+  pages = {323--343},
+  url = {https://dblp.org/rec/conf/uc/AvilaJimenezFGSW25}
+}

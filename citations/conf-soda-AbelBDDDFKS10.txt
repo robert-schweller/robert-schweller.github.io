@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/AbelBDDDFKS10,
+  author = {Zachary Abel and Nadia M. Benbernou and Mirela Damian and Erik D. Demaine and Martin L. Demaine and Robin Y. Flatland and Scott Duke Kominers and Robert Schweller},
+  title = {{Shape Replication through Self-Assembly and RNase Enzymes}},
+  booktitle = {SODA},
+  year = {2010},
+  pages = {1045--1064},
+  url = {https://dblp.org/rec/conf/soda/AbelBDDDFKS10}
+}

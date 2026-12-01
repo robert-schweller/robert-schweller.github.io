@@ -1,0 +1,7 @@
+@inproceedings{Caballero2021UnitTilt,
+  author = {David Caballero and Angel Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Unit Tilt Row Relocation in a Square}},
+  booktitle = {The 23rd Thailand-Japan Conference on Discrete and Computational Geometry, Graphs, and Games},
+  year = {2021},
+  note = {Short abstract}
+}

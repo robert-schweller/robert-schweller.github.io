@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/imc/SchwellerGPC04,
+  author = {Robert T. Schweller and Ashish Gupta and Elliot Parsons and Yan Chen},
+  title = {{Reversible sketches for efficient and accurate change detection over network data streams}},
+  booktitle = {Internet Measurement Conference},
+  year = {2004},
+  pages = {207--212},
+  url = {https://dblp.org/rec/conf/imc/SchwellerGPC04}
+}

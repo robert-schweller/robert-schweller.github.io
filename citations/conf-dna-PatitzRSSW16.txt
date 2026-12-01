@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/PatitzRSSW16,
+  author = {Matthew J. Patitz and Trent A. Rogers and Robert T. Schweller and Scott M. Summers and Andrew Winslow},
+  title = {{Resiliency to Multiple Nucleation in Temperature-1 Self-Assembly}},
+  booktitle = {DNA},
+  year = {2016},
+  pages = {98--113},
+  url = {https://dblp.org/rec/conf/dna/PatitzRSSW16}
+}

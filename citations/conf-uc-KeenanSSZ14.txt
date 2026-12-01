@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/KeenanSSZ14,
+  author = {Alexandra Keenan and Robert Schweller and Michael Sherman and Xingsi Zhong},
+  title = {{Fast Arithmetic in Algorithmic Self-assembly}},
+  booktitle = {UCNC},
+  year = {2014},
+  pages = {242--253},
+  url = {https://dblp.org/rec/conf/uc/KeenanSSZ14}
+}

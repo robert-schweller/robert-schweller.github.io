@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/iwqos/GaoZSVCSK07,
+  author = {Yan Gao and Yao Zhao and Robert T. Schweller and Shobha Venkataraman and Yan Chen and Dawn Xiaodong Song and Ming-Yang Kao},
+  title = {{Detecting Stealthy Spreaders Using Online Outdegree Histograms}},
+  booktitle = {IWQoS},
+  year = {2007},
+  pages = {145--153},
+  url = {https://dblp.org/rec/conf/iwqos/GaoZSVCSK07}
+}

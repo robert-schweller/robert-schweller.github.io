@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/KaoS06,
+  author = {Ming-Yang Kao and Robert T. Schweller},
+  title = {{Reducing tile complexity for self-assembly through temperature programming}},
+  booktitle = {SODA},
+  year = {2006},
+  pages = {571--580},
+  url = {https://dblp.org/rec/conf/soda/KaoS06}
+}

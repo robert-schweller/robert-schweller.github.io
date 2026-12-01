@@ -1,0 +1,7 @@
+@inproceedings{DBLP:conf/infocom/SchwellerLCGGZDKM06,
+  author = {Robert T. Schweller and Zhichun Li and Yan Chen and Yan Gao and Ashish Gupta and Yin Zhang and Peter A. Dinda and Ming-Yang Kao and Gokhan Memik},
+  title = {{Reverse Hashing for High-Speed Network Monitoring: Algorithms, Evaluation, and Applications}},
+  booktitle = {INFOCOM},
+  year = {2006},
+  url = {https://dblp.org/rec/conf/infocom/SchwellerLCGGZDKM06}
+}

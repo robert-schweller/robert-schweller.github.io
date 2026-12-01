@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/FuGKLMRSSW25,
+  author = {Bin Fu and Timothy Gomez and Ryan Knobel and Austin Luchsinger and Aiden Massie and Marco Rodriguez and Adrian Salinas and Robert Schweller and Tim Wylie},
+  title = {{Reachability in Deletion-Only Chemical Reaction Networks}},
+  booktitle = {DNA},
+  year = {2025},
+  pages = {3:1--3:21},
+  url = {https://dblp.org/rec/conf/dna/FuGKLMRSSW25}
+}

@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/ChalkLMSWW18,
+  author = {Cameron T. Chalk and Austin Luchsinger and Eric Martinez and Robert Schweller and Andrew Winslow and Tim Wylie},
+  title = {{Freezing Simulates Non-freezing Tile Automata}},
+  booktitle = {DNA},
+  year = {2018},
+  pages = {155--172},
+  url = {https://dblp.org/rec/conf/dna/ChalkLMSWW18}
+}

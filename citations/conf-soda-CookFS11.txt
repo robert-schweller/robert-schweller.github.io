@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/CookFS11,
+  author = {Matthew Cook and Yunhui Fu and Robert Schweller},
+  title = {{Temperature 1 Self-Assembly: Deterministic Assembly in 3D and Probabilistic Assembly in 2D}},
+  booktitle = {SODA},
+  year = {2011},
+  pages = {570--589},
+  url = {https://dblp.org/rec/conf/soda/CookFS11}
+}

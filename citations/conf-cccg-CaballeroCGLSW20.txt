@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/cccg/CaballeroCGLSW20,
+  author = {David Caballero and Angel A. Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Relocating Units in Robot Swarms with Uniform Control Signals is PSPACE-Complete}},
+  booktitle = {CCCG},
+  year = {2020},
+  pages = {49--55},
+  url = {https://dblp.org/rec/conf/cccg/CaballeroCGLSW20}
+}

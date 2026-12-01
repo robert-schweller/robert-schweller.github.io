@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/sand/FuGKLMRSSW25,
+  author = {Bin Fu and Timothy Gomez and Ryan Knobel and Austin Luchsinger and Aiden Massie and Marco Rodriguez and Adrian Salinas and Robert Schweller and Tim Wylie},
+  title = {{Brief Announcement: Reachability in Deletion-Only Chemical Reaction Networks}},
+  booktitle = {SAND},
+  year = {2025},
+  pages = {23:1--23:6},
+  url = {https://dblp.org/rec/conf/sand/FuGKLMRSSW25}
+}

@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/focs/DotyLPSSW12,
+  author = {David Doty and Jack H. Lutz and Matthew J. Patitz and Robert T. Schweller and Scott M. Summers and Damien Woods},
+  title = {{The Tile Assembly Model is Intrinsically Universal}},
+  booktitle = {FOCS},
+  year = {2012},
+  pages = {302--310},
+  url = {https://dblp.org/rec/conf/focs/DotyLPSSW12}
+}

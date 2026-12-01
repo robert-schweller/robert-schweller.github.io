@@ -1,0 +1,7 @@
+@inproceedings{Alaniz2022Fewest,
+  author = {Robert Alaniz and Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Fewest Moves Inequality Constraint Puzzles}},
+  booktitle = {The 24th Japan Conference on Discrete and Computational Geometry, Graphs, and Games},
+  year = {2022},
+  note = {Short abstract}
+}

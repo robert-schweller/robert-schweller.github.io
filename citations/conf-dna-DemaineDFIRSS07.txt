@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/DemaineDFIRSS07,
+  author = {Erik D. Demaine and Martin L. Demaine and Sándor P. Fekete and Mashhood Ishaque and Eynat Rafalin and Robert T. Schweller and Diane L. Souvaine},
+  title = {{Staged Self-assembly: Nanomanufacture of Arbitrary Shapes with O (1) Glues}},
+  booktitle = {DNA},
+  year = {2007},
+  pages = {1--14},
+  url = {https://dblp.org/rec/conf/dna/DemaineDFIRSS07}
+}

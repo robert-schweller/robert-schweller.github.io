@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/mcu/AndersonAFGGMMSSTW24,
+  author = {Rachel Anderson and Alberto Avila and Bin Fu and Timothy Gomez and Elise Grizzell and Aiden Massie and Gourab Mukhopadhyay and Adrian Salinas and Robert Schweller and Evan Tomai and Tim Wylie},
+  title = {{Computing Threshold Circuits with Void Reactions in Step Chemical Reaction Networks}},
+  booktitle = {MCU},
+  year = {2024},
+  pages = {52--71},
+  url = {https://dblp.org/rec/conf/mcu/AndersonAFGGMMSSTW24}
+}

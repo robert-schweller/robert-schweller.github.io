@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/swat/BajajFKLMSSSTW26,
+  author = {Divya Bajaj and Bin Fu and Ryan Knobel and Austin Luchsinger and Aiden Massie and Pablo Santos and Ramiro Santos and Robert Schweller and Evan Tomai and Tim Wylie},
+  title = {{Reachability with Restricted Reactions in Inhibitory Chemical Reaction Networks}},
+  booktitle = {SWAT},
+  year = {2026},
+  pages = {3:1--3:18},
+  url = {https://dblp.org/rec/conf/swat/BajajFKLMSSSTW26}
+}

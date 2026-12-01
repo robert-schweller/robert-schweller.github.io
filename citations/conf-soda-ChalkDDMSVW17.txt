@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/ChalkDDMSVW17,
+  author = {Cameron T. Chalk and Erik D. Demaine and Martin L. Demaine and Eric Martinez and Robert Schweller and Luis Vega and Tim Wylie},
+  title = {{Universal Shape Replicators via Self-Assembly with Attractive and Repulsive Forces}},
+  booktitle = {SODA},
+  year = {2017},
+  pages = {225--238},
+  url = {https://dblp.org/rec/conf/soda/ChalkDDMSVW17}
+}

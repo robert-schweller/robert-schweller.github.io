@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/sand/AlanizCCGGRSTW22,
+  author = {Robert M. Alaniz and David Caballero and Sonya C. Cirlos and Timothy Gomez and Elise Grizzell and Andrew Rodriguez and Robert Schweller and Armando Tenorio and Tim Wylie},
+  title = {{Building Squares with Optimal State Complexity in Restricted Active Self-Assembly}},
+  booktitle = {SAND},
+  year = {2022},
+  pages = {6:1--6:18},
+  url = {https://dblp.org/rec/conf/sand/AlanizCCGGRSTW22}
+}

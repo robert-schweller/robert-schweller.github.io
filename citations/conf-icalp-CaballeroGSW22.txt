@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/icalp/CaballeroGSW22,
+  author = {David Caballero and Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Unique Assembly Verification in Two-Handed Self-Assembly}},
+  booktitle = {ICALP},
+  year = {2022},
+  pages = {34:1--34:21},
+  url = {https://dblp.org/rec/conf/icalp/CaballeroGSW22}
+}

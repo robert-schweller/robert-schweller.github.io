@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/cccg/GomezSW25,
+  author = {Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Covert Computation in the Prebuilt aTAM}},
+  booktitle = {CCCG},
+  year = {2025},
+  pages = {197--203},
+  url = {https://dblp.org/rec/conf/cccg/GomezSW25}
+}

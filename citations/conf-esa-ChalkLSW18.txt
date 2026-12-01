@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/esa/ChalkLSW18,
+  author = {Cameron T. Chalk and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Self-Assembly of Any Shape with Constant Tile Types using High Temperature}},
+  booktitle = {ESA},
+  year = {2018},
+  pages = {14:1--14:14},
+  url = {https://dblp.org/rec/conf/esa/ChalkLSW18}
+}

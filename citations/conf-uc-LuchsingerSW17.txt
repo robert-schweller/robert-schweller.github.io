@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/LuchsingerSW17,
+  author = {Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Self-assembly of Shapes at Constant Scale Using Repulsive Forces}},
+  booktitle = {UCNC},
+  year = {2017},
+  pages = {82--97},
+  url = {https://dblp.org/rec/conf/uc/LuchsingerSW17}
+}

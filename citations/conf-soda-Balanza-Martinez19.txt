@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/Balanza-Martinez19,
+  author = {Jose Balanza-Martinez and Austin Luchsinger and David Caballero and Rene Reyes and Angel A. Cantu and Robert Schweller and Luis Angel Garcia and Tim Wylie},
+  title = {{Full Tilt: Universal Constructors for General Shapes with Uniform External Forces}},
+  booktitle = {SODA},
+  year = {2019},
+  pages = {2689--2708},
+  url = {https://dblp.org/rec/conf/soda/Balanza-Martinez19}
+}

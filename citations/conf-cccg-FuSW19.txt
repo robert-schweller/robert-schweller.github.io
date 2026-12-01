@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/cccg/FuSW19,
+  author = {Bin Fu and Robert Schweller and Tim Wylie},
+  title = {{Discrete Planar Map Matching}},
+  booktitle = {CCCG},
+  year = {2019},
+  pages = {218--224},
+  url = {https://dblp.org/rec/conf/cccg/FuSW19}
+}

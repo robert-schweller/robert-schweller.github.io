@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/stacs/CannonDDEPSSW13,
+  author = {Sarah Cannon and Erik D. Demaine and Martin L. Demaine and Sarah Eisenstat and Matthew J. Patitz and Robert T. Schweller and Scott M. Summers and Andrew Winslow},
+  title = {{Two Hands Are Better Than One (up to constant factors): Self-Assembly In The 2HAM vs}},
+  booktitle = {aTAM. STACS},
+  year = {2013},
+  pages = {172--184},
+  url = {https://dblp.org/rec/conf/stacs/CannonDDEPSSW13}
+}

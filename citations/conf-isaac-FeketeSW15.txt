@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/isaac/FeketeSW15,
+  author = {Sándor P. Fekete and Robert T. Schweller and Andrew Winslow},
+  title = {{Size-Dependent Tile Self-Assembly: Constant-Height Rectangles and Stability}},
+  booktitle = {ISAAC},
+  year = {2015},
+  pages = {296--306},
+  url = {https://dblp.org/rec/conf/isaac/FeketeSW15}
+}

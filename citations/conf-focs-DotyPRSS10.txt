@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/focs/DotyPRSS10,
+  author = {David Doty and Matthew J. Patitz and Dustin Reishus and Robert T. Schweller and Scott M. Summers},
+  title = {{Strong Fault-Tolerance for Self-Assembly with Fuzzy Temperature}},
+  booktitle = {FOCS},
+  year = {2010},
+  pages = {417--426},
+  url = {https://dblp.org/rec/conf/focs/DotyPRSS10}
+}

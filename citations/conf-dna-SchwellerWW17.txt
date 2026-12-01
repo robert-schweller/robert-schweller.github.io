@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/SchwellerWW17,
+  author = {Robert Schweller and Andrew Winslow and Tim Wylie},
+  title = {{Complexities for High-Temperature Two-Handed Tile Self-assembly}},
+  booktitle = {DNA},
+  year = {2017},
+  pages = {98--109},
+  url = {https://dblp.org/rec/conf/dna/SchwellerWW17}
+}

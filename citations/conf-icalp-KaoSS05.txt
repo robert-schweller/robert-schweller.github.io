@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/icalp/KaoSS05,
+  author = {Ming-Yang Kao and Manan Sanghi and Robert T. Schweller},
+  title = {{Randomized Fast Design of Short DNA Words}},
+  booktitle = {ICALP},
+  year = {2005},
+  pages = {1275--1286},
+  url = {https://dblp.org/rec/conf/icalp/KaoSS05}
+}

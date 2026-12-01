@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/icalp/CantuLSW19,
+  author = {Angel A. Cantu and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Covert Computation in Self-Assembled Circuits}},
+  booktitle = {ICALP},
+  year = {2019},
+  pages = {31:1--31:14},
+  url = {https://dblp.org/rec/conf/icalp/CantuLSW19}
+}

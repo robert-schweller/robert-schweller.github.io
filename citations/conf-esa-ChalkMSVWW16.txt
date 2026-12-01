@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/esa/ChalkMSVWW16,
+  author = {Cameron T. Chalk and Eric Martinez and Robert Schweller and Luis Vega and Andrew Winslow and Tim Wylie},
+  title = {{Optimal Staged Self-Assembly of General Shapes}},
+  booktitle = {ESA},
+  year = {2016},
+  pages = {26:1--26:17},
+  url = {https://dblp.org/rec/conf/esa/ChalkMSVWW16}
+}

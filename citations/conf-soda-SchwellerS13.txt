@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/SchwellerS13,
+  author = {Robert Schweller and Michael Sherman},
+  title = {{Fuel Efficient Computation in Passive Self-Assembly}},
+  booktitle = {SODA},
+  year = {2013},
+  pages = {1513--1525},
+  url = {https://dblp.org/rec/conf/soda/SchwellerS13}
+}

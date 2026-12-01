@@ -1,0 +1,7 @@
+@inproceedings{AvilaJimenez2027Replication,
+  author = {Alberto Avila-Jimenez and Austin Luchsinger and Robert Schweller and Evan Tomai and Tim Wylie},
+  title = {{Replication Factories under Deterministic External Global Control}},
+  booktitle = {Proceedings of the 18th Innovations in Theoretical Computer Science Conference},
+  year = {2027},
+  note = {To appear}
+}

@@ -1,0 +1,7 @@
+@inproceedings{BalanzaMartinez2019Relocation,
+  author = {Jose Balanza-Martinez and David Caballero and Angel Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Relocation with Uniform External Control in Limited Directions}},
+  booktitle = {Japan Conference on Discrete and Computational Geometry, Graphs, and Games:},
+  year = {2019},
+  note = {Short abstract}
+}

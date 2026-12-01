@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/apbc/ChenFSYZZ08,
+  author = {Zhixiang Chen and Bin Fu and Robert T. Schweller and Boting Yang and Zhiyu Zhao and Binhai Zhu},
+  title = {{Linear Time Probabilistic Algorithms for the Singular Haplotype Reconstruction Problem from SNP Fragments}},
+  booktitle = {APBC},
+  year = {2008},
+  pages = {333--342},
+  url = {https://dblp.org/rec/conf/apbc/ChenFSYZZ08}
+}

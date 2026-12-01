@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/icalp/FuPSS12,
+  author = {Bin Fu and Matthew J. Patitz and Robert T. Schweller and Robert Sheline},
+  title = {{Self-assembly with Geometric Tiles}},
+  booktitle = {ICALP (1)},
+  year = {2012},
+  pages = {714--725},
+  url = {https://dblp.org/rec/conf/icalp/FuPSS12}
+}

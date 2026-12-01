@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/DemaineGGHLS0W24,
+  author = {Erik D. Demaine and Timothy Gomez and Elise Grizzell and Markus Hecher and Jayson Lynch and Robert Schweller and Ahmed Shalaby and Damien Woods},
+  title = {{Domain-Based Nucleic-Acid Minimum Free Energy: Algorithmic Hardness and Parameterized Bounds}},
+  booktitle = {DNA},
+  year = {2024},
+  pages = {2:1--2:24},
+  url = {https://dblp.org/rec/conf/dna/DemaineGGHLS0W24}
+}

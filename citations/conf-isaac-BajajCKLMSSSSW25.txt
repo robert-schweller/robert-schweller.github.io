@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/isaac/BajajCKLMSSSSW25,
+  author = {Divya Bajaj and Jose Luis Castellanos and Ryan Knobel and Austin Luchsinger and Aiden Massie and Adrian Salinas and Pablo Santos and Ramiro Santos and Robert Schweller and Tim Wylie},
+  title = {{Polynomial Equivalence of Extended Chemical Reaction Models}},
+  booktitle = {ISAAC},
+  year = {2025},
+  pages = {7:1--7:21},
+  url = {https://dblp.org/rec/conf/isaac/BajajCKLMSSSSW25}
+}

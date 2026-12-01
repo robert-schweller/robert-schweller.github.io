@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/AndersonFMMSSTW24,
+  author = {Rachel Anderson and Bin Fu and Aiden Massie and Gourab Mukhopadhyay and Adrian Salinas and Robert Schweller and Evan Tomai and Tim Wylie},
+  title = {{Computing Threshold Circuits with Bimolecular Void Reactions in Step Chemical Reaction Networks}},
+  booktitle = {UCNC},
+  year = {2024},
+  pages = {253--268},
+  url = {https://dblp.org/rec/conf/uc/AndersonFMMSSTW24}
+}

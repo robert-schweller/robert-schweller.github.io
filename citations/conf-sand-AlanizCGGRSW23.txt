@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/sand/AlanizCGGRSW23,
+  author = {Robert M. Alaniz and David Caballero and Timothy Gomez and Elise Grizzell and Andrew Rodriguez and Robert Schweller and Tim Wylie},
+  title = {{Covert Computation in the Abstract Tile-Assembly Model}},
+  booktitle = {SAND},
+  year = {2023},
+  pages = {12:1--12:17},
+  url = {https://dblp.org/rec/conf/sand/AlanizCGGRSW23}
+}

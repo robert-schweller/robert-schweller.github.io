@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/ChalkMSVWW18,
+  author = {Cameron T. Chalk and Eric Martinez and Robert Schweller and Luis Vega and Andrew Winslow and Tim Wylie},
+  title = {{Optimal Staged Self-assembly of Linear Assemblies}},
+  booktitle = {UCNC},
+  year = {2018},
+  pages = {32--45},
+  url = {https://dblp.org/rec/conf/uc/ChalkMSVWW18}
+}

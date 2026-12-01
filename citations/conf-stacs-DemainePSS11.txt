@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/stacs/DemainePSS11,
+  author = {Erik D. Demaine and Matthew J. Patitz and Robert T. Schweller and Scott M. Summers},
+  title = {{Self-Assembly of Arbitrary Shapes Using RNAse Enzymes: Meeting the Kolmogorov Bound with Small Scale Factor (extended abstract)}},
+  booktitle = {STACS},
+  year = {2011},
+  pages = {201--212},
+  url = {https://dblp.org/rec/conf/stacs/DemainePSS11}
+}

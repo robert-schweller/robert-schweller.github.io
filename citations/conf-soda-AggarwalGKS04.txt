@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/AggarwalGKS04,
+  author = {Gagan Aggarwal and Michael H. Goldwasser and Ming-Yang Kao and Robert T. Schweller},
+  title = {{Complexities for generalized models of self-assembly}},
+  booktitle = {SODA},
+  year = {2004},
+  pages = {880--889},
+  url = {https://dblp.org/rec/conf/soda/AggarwalGKS04}
+}

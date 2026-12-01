@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/cccg/CaballeroCGLSW20a,
+  author = {David Caballero and Angel A. Cantu and Timothy Gomez and Austin Luchsinger and Robert Schweller and Tim Wylie},
+  title = {{Building Patterned Shapes in Robot Swarms with Uniform Control Signals}},
+  booktitle = {CCCG},
+  year = {2020},
+  pages = {56--62},
+  url = {https://dblp.org/rec/conf/cccg/CaballeroCGLSW20a}
+}

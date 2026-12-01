@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/icalp/DemaineDFPSWW14,
+  author = {Erik D. Demaine and Martin L. Demaine and Sándor P. Fekete and Matthew J. Patitz and Robert T. Schweller and Andrew Winslow and Damien Woods},
+  title = {{One Tile to Rule Them All: Simulating Any Tile Assembly System with a Single Universal Tile}},
+  booktitle = {ICALP (1)},
+  year = {2014},
+  pages = {368--379},
+  url = {https://dblp.org/rec/conf/icalp/DemaineDFPSWW14}
+}

@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/sand/CaballeroGSW22,
+  author = {David Caballero and Timothy Gomez and Robert Schweller and Tim Wylie},
+  title = {{Complexity of Verification in Self-Assembly with Prebuilt Assemblies}},
+  booktitle = {SAND},
+  year = {2022},
+  pages = {8:1--8:15},
+  url = {https://dblp.org/rec/conf/sand/CaballeroGSW22}
+}

@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/AlanizBCDDGGKLR23,
+  author = {Robert M. Alaniz and Josh Brunner and Michael J. Coulombe and Erik D. Demaine and Jenny Diomidova and Timothy Gomez and Elise Grizzell and Ryan Knobel and Jayson Lynch and Andrew Rodriguez and Robert Schweller and Tim Wylie},
+  title = {{Complexity of Reconfiguration in Surface Chemical Reaction Networks}},
+  booktitle = {DNA},
+  year = {2023},
+  pages = {10:1--10:18},
+  url = {https://dblp.org/rec/conf/dna/AlanizBCDDGGKLR23}
+}

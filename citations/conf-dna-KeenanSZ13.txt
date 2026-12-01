@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/KeenanSZ13,
+  author = {Alexandra Keenan and Robert Schweller and Xingsi Zhong},
+  title = {{Exponential Replication of Patterns in the Signal Tile Assembly Model}},
+  booktitle = {DNA},
+  year = {2013},
+  pages = {118--132},
+  url = {https://dblp.org/rec/conf/dna/KeenanSZ13}
+}

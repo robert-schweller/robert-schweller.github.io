@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/soda/Balanza-Martinez20,
+  author = {Jose Balanza-Martinez and Timothy Gomez and David Caballero and Austin Luchsinger and Angel A. Cantu and Rene Reyes and Mauricio Flores and Robert Schweller and Tim Wylie},
+  title = {{Hierarchical Shape Construction and Complexity for Slidable Polyominoes under Uniform External Forces}},
+  booktitle = {SODA},
+  year = {2020},
+  pages = {2625--2641},
+  url = {https://dblp.org/rec/conf/soda/Balanza-Martinez20}
+}

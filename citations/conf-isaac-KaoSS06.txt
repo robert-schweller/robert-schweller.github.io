@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/isaac/KaoSS06,
+  author = {Ming-Yang Kao and Manan Sanghi and Robert T. Schweller},
+  title = {{Flexible Word Design and Graph Labeling}},
+  booktitle = {ISAAC},
+  year = {2006},
+  pages = {48--60},
+  url = {https://dblp.org/rec/conf/isaac/KaoSS06}
+}

@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/innovations/Avila-JimenezBE26,
+  author = {Alberto Avila-Jimenez and David Barreda and Sarah-Laurie Evans and Austin Luchsinger and Aiden Massie and Robert Schweller and Evan Tomai and Tim Wylie},
+  title = {{General Computation Using Slidable Tiles with Deterministic Global Forces}},
+  booktitle = {ITCS},
+  year = {2026},
+  pages = {14:1--14:25},
+  url = {https://dblp.org/rec/conf/innovations/Avila-JimenezBE26}
+}

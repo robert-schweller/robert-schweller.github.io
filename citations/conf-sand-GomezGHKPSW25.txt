@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/sand/GomezGHKPSW25,
+  author = {Timothy Gomez and Elise Grizzell and Asher Haun and Ryan Knobel and Tom Peters and Robert Schweller and Tim Wylie},
+  title = {{Brief Announcement: Intrinsic Universality in Seeded Active Tile Self-Assembly}},
+  booktitle = {SAND},
+  year = {2025},
+  pages = {24:1--24:6},
+  url = {https://dblp.org/rec/conf/sand/GomezGHKPSW25}
+}

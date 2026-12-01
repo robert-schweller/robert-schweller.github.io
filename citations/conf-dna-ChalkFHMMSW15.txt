@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/ChalkFHMMSW15,
+  author = {Cameron T. Chalk and Bin Fu and Alejandro Huerta and Mario A. Maldonado and Eric Martinez and Robert T. Schweller and Tim Wylie},
+  title = {{Flipping Tiles: Concentration Independent Coin Flips in Tile Self-Assembly}},
+  booktitle = {DNA},
+  year = {2015},
+  pages = {87--103},
+  url = {https://dblp.org/rec/conf/dna/ChalkFHMMSW15}
+}

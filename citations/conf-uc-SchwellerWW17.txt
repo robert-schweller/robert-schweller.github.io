@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/SchwellerWW17,
+  author = {Robert Schweller and Andrew Winslow and Tim Wylie},
+  title = {{Verification in Staged Tile Self-Assembly}},
+  booktitle = {UCNC},
+  year = {2017},
+  pages = {98--112},
+  url = {https://dblp.org/rec/conf/uc/SchwellerWW17}
+}

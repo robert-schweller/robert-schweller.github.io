@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/icalp/KaoS08,
+  author = {Ming-Yang Kao and Robert T. Schweller},
+  title = {{Randomized Self-assembly for Approximate Shapes}},
+  booktitle = {ICALP (1)},
+  year = {2008},
+  pages = {370--384},
+  url = {https://dblp.org/rec/conf/icalp/KaoS08}
+}

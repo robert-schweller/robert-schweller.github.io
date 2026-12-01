@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/cccg/KnobelSSW24,
+  author = {Ryan Knobel and Adrian Salinas and Robert Schweller and Tim Wylie},
+  title = {{Building Discrete Self-Similar Fractals in Seeded Tile Automata}},
+  booktitle = {CCCG},
+  year = {2024},
+  pages = {355--363},
+  url = {https://dblp.org/rec/conf/cccg/KnobelSSW24}
+}

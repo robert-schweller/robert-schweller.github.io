@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/dna/PatitzSS11,
+  author = {Matthew J. Patitz and Robert T. Schweller and Scott M. Summers},
+  title = {{Exact Shapes and Turing Universality at Temperature 1 with a Single Negative Glue}},
+  booktitle = {DNA},
+  year = {2011},
+  pages = {175--189},
+  url = {https://dblp.org/rec/conf/dna/PatitzSS11}
+}

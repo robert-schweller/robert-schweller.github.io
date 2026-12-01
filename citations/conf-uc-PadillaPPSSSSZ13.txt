@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/PadillaPPSSSSZ13,
+  author = {Jennifer E. Padilla and Matthew J. Patitz and Raul Pena and Robert T. Schweller and Nadrian C. Seeman and Robert Sheline and Scott M. Summers and Xingsi Zhong},
+  title = {{Asynchronous Signal Passing for Tile Self-assembly: Fuel Efficient Computation and Efficient Assembly of Shapes}},
+  booktitle = {UCNC},
+  year = {2013},
+  pages = {174--185},
+  url = {https://dblp.org/rec/conf/uc/PadillaPPSSSSZ13}
+}

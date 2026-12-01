@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/uc/LuchsingerMSTW25,
+  author = {Austin Luchsinger and Aiden Massie and Robert Schweller and Evan Tomai and Tim Wylie},
+  title = {{Polynomial Simulations of CRN Models with Trimolecular Void Step-Cycle CRNs}},
+  booktitle = {UCNC},
+  year = {2025},
+  pages = {378--393},
+  url = {https://dblp.org/rec/conf/uc/LuchsingerMSTW25}
+}

@@ -1,0 +1,8 @@
+@inproceedings{DBLP:conf/cccg/AlanizCDFKGGRSW23,
+  author = {Robert M. Alaniz and Michael J. Coulombe and Erik D. Demaine and Bin Fu and Ryan Knobel and Timothy Gomez and Elise Grizzell and Andrew Rodriguez and Robert Schweller and Tim Wylie},
+  title = {{Reconfiguration of Linear Surface Chemical Reaction Networks with Bounded State Change}},
+  booktitle = {CCCG},
+  year = {2023},
+  pages = {265--271},
+  url = {https://dblp.org/rec/conf/cccg/AlanizCDFKGGRSW23}
+}
