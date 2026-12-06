@@ -1,6 +1,24 @@
 # Construction correspondence and implementation notes
 
-Version 1.0, based on the supplied `TA_Lines(4).zip` manuscript. Only rectangle presets are provided. Appendix D is excluded. Every generator emits an ordinary finite `ta-system/v1` definition; the engine has no access to its construction algorithm or target bounds when deciding legal moves.
+Version 1.1 adds the finalized height-1 line constructions from Section 3 of `TA_Lines(5).zip`; the existing rectangle generators from `TA_Lines(4).zip` are unchanged. Appendix D is excluded. Every generator emits an ordinary finite `ta-system/v1` definition; the engine has no access to its construction algorithm or target bounds when deciding legal moves.
+
+## Burnout-2 lines — Section 3.1
+
+The base preset uses n≥2, temperature 1, burnout 2, and N=n²+1. The state set is exactly S, S_1…S_n, G_1…G_n, C, C^1 (2n+3 states). Only growth states are initially attachable. All ordered noninitial pairs have horizontal affinity 1, together with the paper's growth and growth-to-check affinities. All transitions are the two displayed rule families in Section 3.1. G_n starts the westward check; C^1 marks the first tile; the eastward sweep increments and copies the pseudo-seed value. No vertical affinity or rule is emitted.
+
+The exact-length preset uses a passive chain for 1≤N≤4. Otherwise n=floor(sqrt(N−1)), r=N−(n²+1), and fresh initial states R_1…R_r append after S_n. Their only affinities form this directed tail, and they have no transitions. There are 2n+3+r states. The seed and tail never change; all n² core nonseed tiles change exactly twice.
+
+## General-burnout lines — Section 3.2 and Appendix A
+
+Let h=floor(b/2). The base preset builds N=n^(h+1)+1. For n=1 or h=0 it uses the paper's passive chain. Otherwise it emits Appendix A's entire explicit state, affinity and transition tables. There are 1+n+h(2n+2) states. `C^(j)` and `S_i^(j)` are ordinary checking and pseudo-seed states; `C-hat^(j)` and `S-hat_i^(j)` are their marked right-endpoint versions. Compact canvas labels such as `Ŝ2(1)` display the same state as `S-hat_2^(1)` in exported files. The displayed colors distinguish checking, endpoint and count families.
+
+A level-1 check starts at G_n. A higher-level check starts only at a marked completed child with value n. Its return rules overwrite the preceding level's states. Eastward rules initialize at the seed or a higher-level marked endpoint, increment at the same-level marked endpoint, copy across ordinary states, and restore the mark at the right end. In particular, the return set omits the preceding level's marked value-n endpoint, which already started the check. The seed never changes; a dynamic nonseed tile changes twice per level. Thus odd b uses at most b−1 changes.
+
+For exact length N≥3 and h≥1, choose n=ceil((N−1)^(1/(h+1))) and N−1=qn+r with 0≤r<n. The root is corrected with exact BigInt powers to avoid rounding at perfect powers. Write K=n^h−q as base-n digits a_1…a_h (lowest level first). Only the h seed-write rules are replaced by `(S,C^(j)) → (S,S_(a_j+1)^(j))`. Higher-level endpoint starts still use value 1. This skips K blocks and grows q complete blocks of n tiles. A passive R_1…R_r tail attaches only after `S-hat_n^(h)`. There are 1+n+h(2n+2)+r states. For N≤2 or b=1, use a direct passive chain.
+
+The system metadata records n, h, q, r, the skipped-block count and seed digits. All transitions and affinities are expanded in the exported JSON; deleting metadata does not change the execution. No hidden stop-at-N instruction, scripted tile placement, or coordinate-specific state family is used. The finite tests check exactly one enabled move at every tested intermediate configuration, as predicted by the paper's forced assembly sequence.
+
+Examples: burnout-2 n=4 gives N=17; burnout-2 exact N=20 adds a 3-tile tail. Recursive n=2,b=4 gives N=9. Recursive exact N=30,b=4 chooses n=4,h=2,q=7,r=1,K=9 and seed digits [1,2].
 
 ## Recursive thin rectangles — Theorem 12
 
@@ -25,7 +43,7 @@ Choose n=max(2,ceil(N^(1/(b(k−1)+k)))). Powers and decomposition boundaries us
 
 For level i≥1, decompose M−1=t(Lᵢ₋₁+2)+r. If t=0, skip the level. Otherwise initialize its (k−1)-digit counter to q−t, grow t ordinary children, then append the lower-level construction for r, when r>0. There is at most one programmed block per level. Completion ports start the next block directly, without a connector column.
 
-At level zero, a counter initialized to nᵏ−t has width 1+2t; a terminal suffix of at most two columns fills the remainder. Widths one and two are built directly. Since the height is at least two, these are narrow rectangle instances within the requested rectangle scope; they are not the deferred recursive line construction.
+At level zero, a counter initialized to nᵏ−t has width 1+2t; a terminal suffix of at most two columns fills the remainder. Widths one and two are built directly. These thin presets have height at least two. Use the separate Section 3 line presets for height one.
 
 The role tag doubles only constant-size shared families; each programmed initialization costs O(k) states. The resulting state bound is O(n+k+b+kb), and O(n+kb) for b≥1. The b=0 option is the passive thin-counter base and retains O(n+k).
 
@@ -47,10 +65,12 @@ Use h=max(2,ceil(log₂N)), binary passive counters, and the same scaffold geome
 
 ## What validation establishes
 
-`tests/verify.cjs` checks the actual exported systems with the generic engine. It checks dimensions, filled area, termination within a generous bound, seed-relative origin, and the maximum changes per tile. Coverage includes random, coordinate and reverse scheduling, larger burnout capacities, exact-width boundary cases, an independent move enumerator, and exhaustive executions of two small systems. Additional focused checks stress recursive parity reuse, transition-priority and attachment-priority schedules, and delayed source columns.
+`tests/verify.cjs` and `tests/verify-lines.cjs` check the actual exported systems with the generic engine. It checks dimensions, filled area, termination within a generous bound, seed-relative origin, and the maximum changes per tile. Coverage includes random, coordinate and reverse scheduling, larger burnout capacities, exact-width boundary cases, an independent move enumerator, and exhaustive executions of two small systems. Additional focused checks stress recursive parity reuse, transition-priority and attachment-priority schedules, and delayed source columns.
 
 These are executable checks, not a Lean verification or a proof over all parameters and schedules. The implementation never clips a growing assembly to a target rectangle. The viewer's frame and target comparison are observational only.
 
 ## Limits
 
 Browser resources limit explicit construction and simulation. The preset UI bounds widths by 200,000 and thin heights by 24; recursive lengths that exceed the width limit are rejected. The default execution budgets are 500,000 steps and 50,000 tiles. Visitors may increase them within the interface's bounds. Exhausting a budget is reported separately from terminality.
+
+Line presets allow b from 1 to 32 and total length at most 200,000. They reject more than 6,000 states or 100,000 explicit affinities before allocating the tables; this keeps typical exported JSON within the import size budget. The full noninitial affinity table can be large even for a low-state construction. Lower the length/base or choose a higher burnout for such cases. A direct passive b=1 chain is limited to 6,000 tiles. These are software resource limits, not limits of the mathematical constructions.
