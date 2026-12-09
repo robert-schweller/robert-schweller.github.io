@@ -49,16 +49,16 @@ function squareCore(n,r=0){
 }
 function lineBurnout2(params={}){
  const n=TA.int(params.n??4,2,447,'Base n'),N=n*n+1;
- return finish(squareCore(n),'line-b2','Section 3.1 · burnout-2 base construction',{n,N,b:2,r:0},N,
+ return finish(squareCore(n),'line-b2','Theorem 1 · Section 3.1',{n,N,b:2,r:0},N,
   `Grow ${n} blocks of ${n} tiles, with a westward check and eastward copy after each block. Including the seed, N = n² + 1 = ${N}.`,
   ['Grow a block','Check west','Increment and copy east'],2);
 }
 function lineBurnout2Exact(params={}){
  const N=TA.int(params.N??20,1,MAX_LENGTH,'Length N');
- if(N<=4)return finish(passiveChain(N,2),'line-b2-exact','Section 3.1 · exact length',{N,b:2,r:N-1,static:true},N,
+ if(N<=4)return finish(passiveChain(N,2),'line-b2-exact','Theorem 2 · Section 3.1',{N,b:2,r:N-1,static:true},N,
   'For lengths 1 through 4, the paper uses a direct passive chain.',['Grow the passive chain'],0);
  const n=Math.floor(Math.sqrt(N-1)),r=N-(n*n+1);
- return finish(squareCore(n,r),'line-b2-exact','Section 3.1 · exact length',{N,n,b:2,r},N,
+ return finish(squareCore(n,r),'line-b2-exact','Theorem 2 · Section 3.1',{N,n,b:2,r},N,
   `Base n = floor(√(N−1)) = ${n}. Build n² + 1 = ${n*n+1} tiles, then append ${r} passive tail tile${r===1?'':'s'}.`,
   ['Grow a block','Check west','Increment and copy east','Append the passive tail'],2);
 }
@@ -106,7 +106,7 @@ function lineRecursive(params={}){
  if(length>BigInt(MAX_LENGTH))throw Error(`N = n^(floor(b/2)+1) + 1 exceeds ${MAX_LENGTH.toLocaleString()}. Choose a smaller base or burnout capacity.`);
  const N=Number(length),simple=n===1||h===0,sys=simple?passiveChain(N,b):recursiveCore(n,h,b);
  sys.title=`Recursive line · 1 × ${N}`;
- return finish(sys,'line-recursive','Section 3.2 · Appendix A',{n,N,b,h,static:simple},N,
+ return finish(sys,'line-recursive','Theorem 3 · Section 3.2; Appendix A.1',{n,N,b,h,static:simple},N,
   simple?'The paper uses a direct passive chain when n = 1 or b = 1.':
    `Each of ${h} counting levels repeats its child ${n} times. N = n^(h+1) + 1 = ${N}; every non-seed tile changes at most 2h = ${2*h} times.`,
   simple?['Grow the passive chain']:['Grow a block','Check west at the current level','Count and copy east','Return to the next level'],simple?0:2*h);
@@ -119,12 +119,12 @@ function ceilRoot(value,power){
 }
 function lineRecursiveExact(params={}){
  const N=TA.int(params.N??30,1,MAX_LENGTH,'Length N'),b=TA.int(params.b??4,1,32,'Burnout b'),h=Math.floor(b/2);
- if(N<=2||h===0)return finish(passiveChain(N,b),'line-recursive-exact','Section 3.2 · exact length; Appendix A',{N,b,h,static:true},N,
+ if(N<=2||h===0)return finish(passiveChain(N,b),'line-recursive-exact','Theorem 4 · Section 3.2; Appendix A.1',{N,b,h,static:true},N,
   'For N ≤ 2 or b = 1, the paper uses a direct passive chain.',['Grow the passive chain'],0);
  const n=ceilRoot(N-1,h+1),q=Math.floor((N-1)/n),r=(N-1)%n,K=BigInt(n)**BigInt(h)-BigInt(q),a=[];
  let digits=K;for(let j=1;j<=h;j++){a.push(Number(digits%BigInt(n)));digits/=BigInt(n);}
  const sys=recursiveCore(n,h,b,a,r);sys.title=`Exact-length recursive line · 1 × ${N}`;
- return finish(sys,'line-recursive-exact','Section 3.2 · exact length; Appendix A',{N,b,h,n,q,r,skippedBlocks:K.toString(),seedDigits:a},N,
+ return finish(sys,'line-recursive-exact','Theorem 4 · Section 3.2; Appendix A.1',{N,b,h,n,q,r,skippedBlocks:K.toString(),seedDigits:a},N,
   `Base n = ${n}, depth h = ${h}. Seed digits [${a.join(', ')}] (lowest level first) skip ${K} blocks. Grow ${q} blocks of ${n} tiles and ${r} passive tail tile${r===1?'':'s'}, plus the seed: N = 1 + qn + r = ${N}.`,
   ['Grow a block','Check west','Write the initialized count east','Return to the next level','Append the passive tail'],2*h);
 }

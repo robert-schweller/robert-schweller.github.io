@@ -627,7 +627,7 @@
   },
   "metadata": {
     "family": "line-b2",
-    "paper": "Section 3.1 · burnout-2 base construction",
+    "paper": "Theorem 1 · Section 3.1",
     "parameters": {
       "n": 4,
       "N": 17,

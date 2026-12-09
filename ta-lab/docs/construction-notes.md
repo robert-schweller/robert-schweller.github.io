@@ -1,14 +1,29 @@
 # Construction correspondence and implementation notes
 
-Version 1.1 adds the finalized height-1 line constructions from Section 3 of `TA_Lines(5).zip`; the existing rectangle generators from `TA_Lines(4).zip` are unchanged. Appendix D is excluded. Every generator emits an ordinary finite `ta-system/v1` definition; the engine has no access to its construction algorithm or target bounds when deciding legal moves.
+Version 1.1.1 checks theorem numbering and catalog order against the official `TA_Lines (1).pdf` supplied December 9, 2026. Version 1.1 added the finalized height-1 line constructions from Section 3 of `TA_Lines(5).zip`; the existing rectangle generators from `TA_Lines(4).zip` are unchanged. Appendix D is excluded. Every generator emits an ordinary finite `ta-system/v1` definition; the engine has no access to its construction algorithm or target bounds when deciding legal moves.
 
-## Burnout-2 lines — Section 3.1
+## Paper order and theorem references
+
+| Order | Preset | Theorem | Section | PDF page |
+| --- | --- | --- | --- | --- |
+| 1 | Line · b = 2 | 1 | 3.1 | 6 |
+| 2 | Exact-length line · b = 2 | 2 | 3.1 | 7 |
+| 3 | Recursive line | 3 | 3.2; Appendix A.1 | 7 |
+| 4 | Exact-length recursive line | 4 | 3.2; Appendix A.1 | 7 |
+| 5 | Recursive thin rectangle | 11 | 4.1; Appendix B.1 | 11 |
+| 6 | Exact-width thin rectangle | 12 | 4.2; Appendix B.2 | 12 |
+| 7 | Thick rectangle · b = 1 | 19 | 5; Appendix C.2 | 14 |
+| 8 | Passive rectangle · b = 0 | 21 (upper bound) | 5; Appendix C.2.5 | 15 |
+
+The old thin-preset references 12 and 13 are corrected to 11 and 12. The line presets now identify their individual theorems, rather than only their sections. Theorem 21 includes a lower bound and a matching upper-bound construction; this preset implements the latter. Page numbers refer to the supplied PDF, counting its first page as page 1. Imported user files keep their original metadata; re-export a newly built preset to obtain the corrected citation.
+
+## Burnout-2 lines — Theorems 1 and 2, Section 3.1
 
 The base preset uses n≥2, temperature 1, burnout 2, and N=n²+1. The state set is exactly S, S_1…S_n, G_1…G_n, C, C^1 (2n+3 states). Only growth states are initially attachable. All ordered noninitial pairs have horizontal affinity 1, together with the paper's growth and growth-to-check affinities. All transitions are the two displayed rule families in Section 3.1. G_n starts the westward check; C^1 marks the first tile; the eastward sweep increments and copies the pseudo-seed value. No vertical affinity or rule is emitted.
 
 The exact-length preset uses a passive chain for 1≤N≤4. Otherwise n=floor(sqrt(N−1)), r=N−(n²+1), and fresh initial states R_1…R_r append after S_n. Their only affinities form this directed tail, and they have no transitions. There are 2n+3+r states. The seed and tail never change; all n² core nonseed tiles change exactly twice.
 
-## General-burnout lines — Section 3.2 and Appendix A
+## General-burnout lines — Theorems 3 and 4, Section 3.2 and Appendix A.1
 
 Let h=floor(b/2). The base preset builds N=n^(h+1)+1. For n=1 or h=0 it uses the paper's passive chain. Otherwise it emits Appendix A's entire explicit state, affinity and transition tables. There are 1+n+h(2n+2) states. `C^(j)` and `S_i^(j)` are ordinary checking and pseudo-seed states; `C-hat^(j)` and `S-hat_i^(j)` are their marked right-endpoint versions. Compact canvas labels such as `Ŝ2(1)` display the same state as `S-hat_2^(1)` in exported files. The displayed colors distinguish checking, endpoint and count families.
 
@@ -20,7 +35,7 @@ The system metadata records n, h, q, r, the skipped-block count and seed digits.
 
 Examples: burnout-2 n=4 gives N=17; burnout-2 exact N=20 adds a 3-tile tail. Recursive n=2,b=4 gives N=9. Recursive exact N=30,b=4 chooses n=4,h=2,q=7,r=1,K=9 and seed digits [1,2].
 
-## Recursive thin rectangles — Theorem 12
+## Recursive thin rectangles — Theorem 11
 
 Parameters are integers n,k≥2 and recursion depth b≥0. At temperature 2, the passive base has k base-n digits and width L₀=2nᵏ+1. It includes a final overflow copy column. For i≥1, let q=n^(k−1) and Lᵢ=1+q(Lᵢ₋₁+2). The generator uses these exact widths rather than the theorem's asymptotic interval.
 
@@ -37,7 +52,7 @@ Explicit implementation choices complete the schematic diagrams:
 
 These finite families retain O(n+k+b) states. The model allows bonds to weaken after changes, so copied states need not retain every former glue. Source initialization interfaces do remain available where required. Each level adds at most one state change to each child tile. The construction is simulated at its nominal burnout or at a larger capacity by editing the system's burnout field.
 
-## Exact-width thin rectangles — Theorem 13
+## Exact-width thin rectangles — Theorem 12
 
 Choose n=max(2,ceil(N^(1/(b(k−1)+k)))). Powers and decomposition boundaries use exact integer arithmetic, including correcting the initial floating-point root estimate.
 
@@ -55,7 +70,7 @@ Each height-h address block has two columns. A unique overflow state gates downw
 
 Two disjoint strip copies form the scaffolds. The vertical copy transposes the full ordered tables: horizontal pairs become vertical pairs in reversed order, and conversely. No individual tile rotates. A cooperative filler state fills the remaining region. The residual-width zero and one cases use the appendix's special handling. All address tiles change at most once; all counter and filler tiles remain passive.
 
-## Passive thick rectangles — Theorem 21
+## Passive thick rectangles — Theorem 21, upper-bound part
 
 The passive initializer uses the two-digit address and flexible-affinity lookup method of Aggarwal et al., *Complexities for Generalized Models of Self-Assembly*, SIAM Journal on Computing 34(6), 2005, Theorem 5.1, Figure 4. [Primary paper](https://www.dna.caltech.edu/courses/cs191/paperscs191/aggarwal_etal2005generalized.pdf).
 

@@ -3601,7 +3601,7 @@
   },
   "metadata": {
     "family": "line-recursive-exact",
-    "paper": "Section 3.2 · exact length; Appendix A",
+    "paper": "Theorem 4 · Section 3.2; Appendix A.1",
     "parameters": {
       "N": 30,
       "b": 4,

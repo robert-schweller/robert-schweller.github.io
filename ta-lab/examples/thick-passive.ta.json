@@ -3208,7 +3208,7 @@
   },
   "metadata": {
     "family": "thick-passive",
-    "paper": "Theorem 21; Aggarwal et al. (2005), Theorem 5.1; Appendix C scaffold",
+    "paper": "Theorem 21 (upper bound); Section 5; Aggarwal et al. (2005), Theorem 5.1; Appendix C.2.5 scaffold",
     "parameters": {
       "N": 32,
       "k": 8,

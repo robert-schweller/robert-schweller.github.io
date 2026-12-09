@@ -7648,7 +7648,7 @@
   },
   "metadata": {
     "family": "thin-recursive",
-    "paper": "Theorem 12; Appendix B.1",
+    "paper": "Theorem 11; Section 4.1; Appendix B.1",
     "parameters": {
       "N": 23,
       "k": 2,

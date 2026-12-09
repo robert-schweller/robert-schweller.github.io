@@ -1487,7 +1487,7 @@
   },
   "metadata": {
     "family": "line-recursive",
-    "paper": "Section 3.2 · Appendix A",
+    "paper": "Theorem 3 · Section 3.2; Appendix A.1",
     "parameters": {
       "n": 2,
       "N": 9,
