@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-bit helical counter</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#152e38;--soft:#526c76;--edge:#d5e1e2;--accent:#00766d;--paper:#f3f7f6}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{width:min(1180px,95vw);margin:clamp(14px,4vh,48px) auto}
+header,.row,.bar,nav,.caption{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.caption{justify-content:space-between}header{margin-bottom:18px}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.2;letter-spacing:-.045em;margin:0 0 5px}
+h2{font-size:15px;margin:0}p{margin:0;color:var(--soft);font-size:14px}
+button,select{appearance:auto;cursor:pointer;background:white;border:1px solid var(--edge);color:var(--ink);font:600 13px system-ui;padding:8px 12px;border-radius:8px;min-height:36px}
+button:hover,select:hover{background:#ecf7f5;border-color:#8eaead}
+button:disabled{opacity:.45;cursor:default}
+button.active,#play{background:var(--accent);border-color:var(--accent);color:white}
+#play{min-width:78px} :focus-visible{outline:3px solid #d4972f;outline-offset:2px}
+nav{gap:4px}nav button{border:none;background:transparent}
+section{display:grid;grid-template-columns:minmax(0,1fr) 265px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--edge);box-shadow:0 5px 16px #17313b06}
+.stage{min-width:0;display:flex;flex-direction:column}
+.bar{padding:16px 18px}.bar label{font-size:13px;color:var(--soft)}
+#view{background:radial-gradient(#ccd9df75 .75px,transparent .9px) 0 0 / 18px 18px;display:block;touch-action:none;cursor:grab;width:100%;height:clamp(285px,43vh,495px);flex:1 0 auto}
+#view:active{cursor:grabbing}
+.caption{font-size:12px;color:var(--soft);padding:13px 18px}
+#legend{gap:15px}#legend span{display:flex;gap:6px;align-items:center}
+i{display:inline-block;background:var(--c);width:11px;height:11px;border-radius:3px}
+aside{background:#f9fbfb;border-left:1px solid var(--edge);padding:20px}
+.kicker{font-size:11px;font-weight:750;letter-spacing:.105em;text-transform:uppercase;color:var(--accent)}
+#value{font:bold 31px ui-monospace,monospace;letter-spacing:-1px;margin:8px 0 4px}
+#operation{font-size:13px;min-height:20px}#one{display:block;width:100%;height:138px}
+#name{font:600 14px ui-monospace,monospace;color:var(--ink)}
+dl{display:grid;grid-template-columns:auto auto;gap:6px 10px;font-size:13px;margin:12px 0 0}
+dt{color:var(--soft)}dd{text-align:right;margin:0;font:600 13px/1.5 ui-monospace,monospace}
+.controls{grid-column:1/-1;border-top:1px solid var(--edge);padding:16px 18px}
+#slider{flex:1;min-width:95px;accent-color:var(--accent);cursor:pointer}
+#step{font:600 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#jumps{margin-top:14px;gap:7px}#jumps button{font-size:12px;padding:6px 10px;min-height:31px}
+#jumps span{font-size:12px;color:var(--soft);margin-right:6px}footer{margin:14px 3px;font-size:13px;color:var(--soft)}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}aside{border-left:none;border-top:1px solid var(--edge);display:grid;grid-template-columns:minmax(135px,1fr) 1fr;column-gap:16px;padding:14px}#one{height:105px;grid-column:1;grid-row:2}dl{grid-column:2;grid-row:1/3;align-self:center;margin:0}.detail{grid-column:1;grid-row:1}#value{font-size:23px}#view{height:31vh;min-height:215px}.bar,.caption,.controls{padding:12px}#name{font-size:12px}#slider{order:4;flex-basis:100%}#step{margin-left:auto}.row{gap:6px}#jumps span{display:none}#legend{gap:9px}}
+@media(max-width:365px){aside{display:flex;flex-wrap:wrap;align-items:center}#one{max-width:115px}dl{width:100%}}
+</style>
+<main>
+<header><div><h1>Three-bit helical counter</h1><p>26 rigid piece types · 3 to 5 cubes per piece · Temperature 1</p></div>
+<nav aria-label="Visible arms"><button id="a" class="active">Arm A</button><button id="both">Both arms</button></nav></header>
+<section>
+<div class="stage">
+<div class="bar"><div class="row"><label for="mode">Color by</label><select id="mode"><option>Bit position</option><option>Written value</option><option>Arm</option></select></div><div class="row"><button id="explode" aria-pressed="false">Separate bits</button><button id="reset">Reset view</button></div></div>
+<canvas id="view" aria-label="Projected cubes of the assembled counter. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div class="caption"><div class="row" id="legend"></div><span>Drag to rotate · Scroll to zoom</span></div>
+</div>
+<aside>
+<div class="detail"><div class="kicker" id="turn"></div><div id="value"></div><p id="operation"></p><h2 id="name"></h2></div>
+<canvas id="one" aria-label="Isolated view of the last placed piece"></canvas>
+<dl id="details"></dl>
+</aside>
+<div class="controls">
+<div class="row"><button id="play">Play</button><button aria-label="Previous piece" id="prev">−</button><button aria-label="Next piece" id="next">+</button><input id="slider" aria-label="Number of pieces placed" type="range" min="1" max="27" value="15"><span id="step"></span></div>
+<div class="row" id="jumps"><span>Jump to</span><button data-n="3">Initialize</button><button data-n="12">Before 3 → 4</button><button data-n="15">After 3 → 4</button><button data-n="27">Overflow A</button><button data-n="54">Full cycle</button></div>
+</div>
+</section>
+<footer>Each step adds one rigid piece. The last piece is outlined and shown separately. “Separate bits” moves the three tracks apart for inspection. The digits appear most significant first and update from right to left. Darker shades in bit-position mode distinguish alternate turns. This is one ideal assembly order. Other growth histories can leave one arm incomplete.</footer>
+</main>
+<script>
+'use strict';
+const data=[{"name":"A0_init","arm":"A","bit":0,"read":null,"carry":null,"write":0,"cells":[[0,0,0],[-1,0,0],[0,0,1]],"inp":"switchBA","out":"A.zero1","turn":0},{"name":"A1_init","arm":"A","bit":1,"read":null,"carry":null,"write":0,"cells":[[0,1,1],[-1,1,1],[1,1,1],[0,1,2]],"inp":"A.zero1","out":"A.zero2","turn":0},{"name":"A2_init","arm":"A","bit":2,"read":null,"carry":null,"write":0,"cells":[[1,0,2],[2,0,2],[1,1,2],[1,0,3]],"inp":"A.zero2","out":"A.c0.1","turn":0},{"name":"A0_x0c1","arm":"A","bit":0,"read":0,"carry":1,"write":1,"cells":[[0,0,2],[-1,0,2],[-1,0,3],[-1,0,1]],"inp":"A.c0.1","out":"A.c1.0","turn":1},{"name":"A1_x0c0","arm":"A","bit":1,"read":0,"carry":0,"write":0,"cells":[[0,1,3],[-1,1,3],[1,1,3],[0,1,4],[-1,1,2]],"inp":"A.c1.0","out":"A.c2.0","turn":1},{"name":"A2_x0c0","arm":"A","bit":2,"read":0,"carry":0,"write":0,"cells":[[1,0,4],[2,0,4],[1,1,4],[1,0,5],[2,0,3]],"inp":"A.c2.0","out":"A.c0.1","turn":1},{"name":"A0_x1c1","arm":"A","bit":0,"read":1,"carry":1,"write":0,"cells":[[0,0,4],[-1,0,4],[0,0,5],[0,0,3]],"inp":"A.c0.1","out":"A.c1.1","turn":2},{"name":"A1_x0c1","arm":"A","bit":1,"read":0,"carry":1,"write":1,"cells":[[0,1,5],[-1,1,5],[1,1,5],[-1,1,6],[-1,1,4]],"inp":"A.c1.1","out":"A.c2.0","turn":2},{"name":"A2_x0c0","arm":"A","bit":2,"read":0,"carry":0,"write":0,"cells":[[1,0,6],[2,0,6],[1,1,6],[1,0,7],[2,0,5]],"inp":"A.c2.0","out":"A.c0.1","turn":2},{"name":"A0_x0c1","arm":"A","bit":0,"read":0,"carry":1,"write":1,"cells":[[0,0,6],[-1,0,6],[-1,0,7],[-1,0,5]],"inp":"A.c0.1","out":"A.c1.0","turn":3},{"name":"A1_x1c0","arm":"A","bit":1,"read":1,"carry":0,"write":1,"cells":[[0,1,7],[-1,1,7],[1,1,7],[-1,1,8],[0,1,6]],"inp":"A.c1.0","out":"A.c2.0","turn":3},{"name":"A2_x0c0","arm":"A","bit":2,"read":0,"carry":0,"write":0,"cells":[[1,0,8],[2,0,8],[1,1,8],[1,0,9],[2,0,7]],"inp":"A.c2.0","out":"A.c0.1","turn":3},{"name":"A0_x1c1","arm":"A","bit":0,"read":1,"carry":1,"write":0,"cells":[[0,0,8],[-1,0,8],[0,0,9],[0,0,7]],"inp":"A.c0.1","out":"A.c1.1","turn":4},{"name":"A1_x1c1","arm":"A","bit":1,"read":1,"carry":1,"write":0,"cells":[[0,1,9],[-1,1,9],[1,1,9],[0,1,10],[0,1,8]],"inp":"A.c1.1","out":"A.c2.1","turn":4},{"name":"A2_x0c1","arm":"A","bit":2,"read":0,"carry":1,"write":1,"cells":[[1,0,10],[2,0,10],[1,1,10],[2,0,11],[2,0,9]],"inp":"A.c2.1","out":"A.c0.1","turn":4},{"name":"A0_x0c1","arm":"A","bit":0,"read":0,"carry":1,"write":1,"cells":[[0,0,10],[-1,0,10],[-1,0,11],[-1,0,9]],"inp":"A.c0.1","out":"A.c1.0","turn":5},{"name":"A1_x0c0","arm":"A","bit":1,"read":0,"carry":0,"write":0,"cells":[[0,1,11],[-1,1,11],[1,1,11],[0,1,12],[-1,1,10]],"inp":"A.c1.0","out":"A.c2.0","turn":5},{"name":"A2_x1c0","arm":"A","bit":2,"read":1,"carry":0,"write":1,"cells":[[1,0,12],[2,0,12],[1,1,12],[2,0,13],[1,0,11]],"inp":"A.c2.0","out":"A.c0.1","turn":5},{"name":"A0_x1c1","arm":"A","bit":0,"read":1,"carry":1,"write":0,"cells":[[0,0,12],[-1,0,12],[0,0,13],[0,0,11]],"inp":"A.c0.1","out":"A.c1.1","turn":6},{"name":"A1_x0c1","arm":"A","bit":1,"read":0,"carry":1,"write":1,"cells":[[0,1,13],[-1,1,13],[1,1,13],[-1,1,14],[-1,1,12]],"inp":"A.c1.1","out":"A.c2.0","turn":6},{"name":"A2_x1c0","arm":"A","bit":2,"read":1,"carry":0,"write":1,"cells":[[1,0,14],[2,0,14],[1,1,14],[2,0,15],[1,0,13]],"inp":"A.c2.0","out":"A.c0.1","turn":6},{"name":"A0_x0c1","arm":"A","bit":0,"read":0,"carry":1,"write":1,"cells":[[0,0,14],[-1,0,14],[-1,0,15],[-1,0,13]],"inp":"A.c0.1","out":"A.c1.0","turn":7},{"name":"A1_x1c0","arm":"A","bit":1,"read":1,"carry":0,"write":1,"cells":[[0,1,15],[-1,1,15],[1,1,15],[-1,1,16],[0,1,14]],"inp":"A.c1.0","out":"A.c2.0","turn":7},{"name":"A2_x1c0","arm":"A","bit":2,"read":1,"carry":0,"write":1,"cells":[[1,0,16],[2,0,16],[1,1,16],[2,0,17],[1,0,15]],"inp":"A.c2.0","out":"A.c0.1","turn":7},{"name":"A0_x1c1","arm":"A","bit":0,"read":1,"carry":1,"write":0,"cells":[[0,0,16],[-1,0,16],[0,0,17],[0,0,15]],"inp":"A.c0.1","out":"A.c1.1","turn":8},{"name":"A1_x1c1","arm":"A","bit":1,"read":1,"carry":1,"write":0,"cells":[[0,1,17],[-1,1,17],[1,1,17],[0,1,18],[0,1,16]],"inp":"A.c1.1","out":"A.c2.1","turn":8},{"name":"A2_x1c1","arm":"A","bit":2,"read":1,"carry":1,"write":0,"cells":[[1,0,18],[2,0,18],[1,1,18],[1,0,19],[1,0,17]],"inp":"A.c2.1","out":"switchAB","turn":8},{"name":"B0_init","arm":"B","bit":0,"read":null,"carry":null,"write":0,"cells":[[1,-1,18],[2,-1,18],[1,-1,17]],"inp":"switchAB","out":"B.zero1","turn":0},{"name":"B1_init","arm":"B","bit":1,"read":null,"carry":null,"write":0,"cells":[[1,-2,17],[2,-2,17],[0,-2,17],[1,-2,16]],"inp":"B.zero1","out":"B.zero2","turn":0},{"name":"B2_init","arm":"B","bit":2,"read":null,"carry":null,"write":0,"cells":[[0,-1,16],[-1,-1,16],[0,-2,16],[0,-1,15]],"inp":"B.zero2","out":"B.c0.1","turn":0},{"name":"B0_x0c1","arm":"B","bit":0,"read":0,"carry":1,"write":1,"cells":[[1,-1,16],[2,-1,16],[2,-1,15],[2,-1,17]],"inp":"B.c0.1","out":"B.c1.0","turn":1},{"name":"B1_x0c0","arm":"B","bit":1,"read":0,"carry":0,"write":0,"cells":[[1,-2,15],[2,-2,15],[0,-2,15],[1,-2,14],[2,-2,16]],"inp":"B.c1.0","out":"B.c2.0","turn":1},{"name":"B2_x0c0","arm":"B","bit":2,"read":0,"carry":0,"write":0,"cells":[[0,-1,14],[-1,-1,14],[0,-2,14],[0,-1,13],[-1,-1,15]],"inp":"B.c2.0","out":"B.c0.1","turn":1},{"name":"B0_x1c1","arm":"B","bit":0,"read":1,"carry":1,"write":0,"cells":[[1,-1,14],[2,-1,14],[1,-1,13],[1,-1,15]],"inp":"B.c0.1","out":"B.c1.1","turn":2},{"name":"B1_x0c1","arm":"B","bit":1,"read":0,"carry":1,"write":1,"cells":[[1,-2,13],[2,-2,13],[0,-2,13],[2,-2,12],[2,-2,14]],"inp":"B.c1.1","out":"B.c2.0","turn":2},{"name":"B2_x0c0","arm":"B","bit":2,"read":0,"carry":0,"write":0,"cells":[[0,-1,12],[-1,-1,12],[0,-2,12],[0,-1,11],[-1,-1,13]],"inp":"B.c2.0","out":"B.c0.1","turn":2},{"name":"B0_x0c1","arm":"B","bit":0,"read":0,"carry":1,"write":1,"cells":[[1,-1,12],[2,-1,12],[2,-1,11],[2,-1,13]],"inp":"B.c0.1","out":"B.c1.0","turn":3},{"name":"B1_x1c0","arm":"B","bit":1,"read":1,"carry":0,"write":1,"cells":[[1,-2,11],[2,-2,11],[0,-2,11],[2,-2,10],[1,-2,12]],"inp":"B.c1.0","out":"B.c2.0","turn":3},{"name":"B2_x0c0","arm":"B","bit":2,"read":0,"carry":0,"write":0,"cells":[[0,-1,10],[-1,-1,10],[0,-2,10],[0,-1,9],[-1,-1,11]],"inp":"B.c2.0","out":"B.c0.1","turn":3},{"name":"B0_x1c1","arm":"B","bit":0,"read":1,"carry":1,"write":0,"cells":[[1,-1,10],[2,-1,10],[1,-1,9],[1,-1,11]],"inp":"B.c0.1","out":"B.c1.1","turn":4},{"name":"B1_x1c1","arm":"B","bit":1,"read":1,"carry":1,"write":0,"cells":[[1,-2,9],[2,-2,9],[0,-2,9],[1,-2,8],[1,-2,10]],"inp":"B.c1.1","out":"B.c2.1","turn":4},{"name":"B2_x0c1","arm":"B","bit":2,"read":0,"carry":1,"write":1,"cells":[[0,-1,8],[-1,-1,8],[0,-2,8],[-1,-1,7],[-1,-1,9]],"inp":"B.c2.1","out":"B.c0.1","turn":4},{"name":"B0_x0c1","arm":"B","bit":0,"read":0,"carry":1,"write":1,"cells":[[1,-1,8],[2,-1,8],[2,-1,7],[2,-1,9]],"inp":"B.c0.1","out":"B.c1.0","turn":5},{"name":"B1_x0c0","arm":"B","bit":1,"read":0,"carry":0,"write":0,"cells":[[1,-2,7],[2,-2,7],[0,-2,7],[1,-2,6],[2,-2,8]],"inp":"B.c1.0","out":"B.c2.0","turn":5},{"name":"B2_x1c0","arm":"B","bit":2,"read":1,"carry":0,"write":1,"cells":[[0,-1,6],[-1,-1,6],[0,-2,6],[-1,-1,5],[0,-1,7]],"inp":"B.c2.0","out":"B.c0.1","turn":5},{"name":"B0_x1c1","arm":"B","bit":0,"read":1,"carry":1,"write":0,"cells":[[1,-1,6],[2,-1,6],[1,-1,5],[1,-1,7]],"inp":"B.c0.1","out":"B.c1.1","turn":6},{"name":"B1_x0c1","arm":"B","bit":1,"read":0,"carry":1,"write":1,"cells":[[1,-2,5],[2,-2,5],[0,-2,5],[2,-2,4],[2,-2,6]],"inp":"B.c1.1","out":"B.c2.0","turn":6},{"name":"B2_x1c0","arm":"B","bit":2,"read":1,"carry":0,"write":1,"cells":[[0,-1,4],[-1,-1,4],[0,-2,4],[-1,-1,3],[0,-1,5]],"inp":"B.c2.0","out":"B.c0.1","turn":6},{"name":"B0_x0c1","arm":"B","bit":0,"read":0,"carry":1,"write":1,"cells":[[1,-1,4],[2,-1,4],[2,-1,3],[2,-1,5]],"inp":"B.c0.1","out":"B.c1.0","turn":7},{"name":"B1_x1c0","arm":"B","bit":1,"read":1,"carry":0,"write":1,"cells":[[1,-2,3],[2,-2,3],[0,-2,3],[2,-2,2],[1,-2,4]],"inp":"B.c1.0","out":"B.c2.0","turn":7},{"name":"B2_x1c0","arm":"B","bit":2,"read":1,"carry":0,"write":1,"cells":[[0,-1,2],[-1,-1,2],[0,-2,2],[-1,-1,1],[0,-1,3]],"inp":"B.c2.0","out":"B.c0.1","turn":7},{"name":"B0_x1c1","arm":"B","bit":0,"read":1,"carry":1,"write":0,"cells":[[1,-1,2],[2,-1,2],[1,-1,1],[1,-1,3]],"inp":"B.c0.1","out":"B.c1.1","turn":8},{"name":"B1_x1c1","arm":"B","bit":1,"read":1,"carry":1,"write":0,"cells":[[1,-2,1],[2,-2,1],[0,-2,1],[1,-2,0],[1,-2,2]],"inp":"B.c1.1","out":"B.c2.1","turn":8},{"name":"B2_x1c1","arm":"B","bit":2,"read":1,"carry":1,"write":0,"cells":[[0,-1,0],[-1,-1,0],[0,-2,0],[0,-1,-1],[0,-1,1]],"inp":"B.c2.1","out":"switchBA","turn":8}];
+const $=s=>document.getElementById(s);
+const palettes=[[['Bit 0','#0a9e92'],['Bit 1','#5476c5'],['Bit 2','#e89842']],[['Zero','#6684c9'],['One','#e18b25']],[['Arm A','#0a9e92'],['Arm B','#986ac7']]];
+let apart=false;let theta=.58,phi=.48,zoom=1,n=15,limit=27,timer=null;
+const all=data.flatMap((v,j)=>v.cells.map(p=>({p,j})));
+function tint(hex,s){
+ return 'rgb('+hex.slice(1).match(/../g).map(x=>Math.min(255,Math.round(parseInt(x,16)*s))).join(',')+')'
+}
+function render(el,items,single){
+ const W=el.clientWidth,H=el.clientHeight,d=devicePixelRatio||1;
+ if(!W||!H)return;
+ el.width=W*d;el.height=H*d;const g=el.getContext('2d');g.scale(d,d);
+ const c=Math.cos(theta),s=Math.sin(theta),u=Math.cos(phi),v=Math.sin(phi);
+ const axes=[[-s,c*v,c*u],[0,-u,v],[c,s*v,s*u]];
+ const proj=p=>[0,1,2].map(k=>p.reduce((z,x,j)=>z+x*axes[j][k],0));
+ const rows=items.map(a=>({...a,q:proj(a.p)})).sort((a,b)=>a.q[2]-b.q[2]);
+ const box=[0,1].map(k=>{
+   const vals=rows.map(a=>a.q[k]),lo=Math.min(...vals),hi=Math.max(...vals);
+   return [(hi+lo)/2,hi-lo+axes.reduce((z,t)=>z+Math.abs(t[k]),0)];
+ });
+ const scale=Math.min((W-24)/box[0][1],(H-16)/box[1][1],single?44:92)*(single?.89:.91*zoom);
+ g.translate(W/2-scale*box[0][0],H/2-scale*box[1][0]);
+ g.lineJoin='round';
+ const mode=$('mode').selectedIndex;
+ for(const {p,j,q} of rows){
+   const a=data[j],idx=[a.bit,a.write,+('B'===a.arm)][mode],color=palettes[mode][idx][1];
+   for(let k=0;k<3;k++){
+     const sign=Math.sign(axes[k][2]);if(!sign)continue;
+     g.beginPath();
+     for(const [dx,dy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+       const h=[0,0,0];h[k]=sign;h[(k+1)%3]=dx;h[(k+2)%3]=dy;
+       const [x,y]=proj(h);g.lineTo((q[0]+x*.5)*scale,(q[1]+y*.5)*scale);
+     }
+     g.closePath();
+     g.fillStyle=tint(color,[.92,1.14,.76][k]*(mode===0&&a.turn%2 ? .82:1));g.fill();
+     g.strokeStyle=(j===n-1&&!single)?'#102c36':'#14343e9c';
+     g.lineWidth=(j===n-1&&!single)?2.3:.8;g.stroke();
+   }
+ }
+}
+function draw(){
+ const items=all.filter(a=>a.j<n);
+ render($('view'),apart?items.map(({p,j})=>{
+   const d=data[j],sg=d.arm==='A'?1:-1;
+   return {p:[p[0]+sg*[-1.8,0,1.8][d.bit],p[1]+sg*(d.bit===1?1.75:0),p[2]],j};
+ }):items,false);render($('one'),all.filter(a=>a.j===n-1),true);
+}
+function update(){
+ const a=data[n-1],t=a.turn,b=a.bit,init=!t,done=b===2,bin=x=>x.toString(2).padStart(3,'0');
+ const prior=t?bin(t-1):'···';
+ const digits=[2,1,0].map(i=>i<=b?data[n-1-b+i].write:prior[2-i]).join('');
+ $('turn').textContent='Arm '+a.arm+'  /  '+(init?'Initialization':'Turn '+t+' of 8');
+ $('value').textContent=init?digits:prior+' → '+digits;
+ $('operation').textContent=init?(done?'Initialized to zero':'Writing zeros'):(done?(t===8?'Overflow to arm '+(a.arm==='A'?'B':'A'):'Value '+t+' complete'):'Updating bit '+b);
+ $('name').textContent=a.name;
+ $('details').innerHTML=[['Bit position',b],['Read',a.read??'—'],['Carry in',a.carry??'—'],['Write',a.write],['Cubes',a.cells.length],['Input glue',a.inp],['Output glue',a.out]].map(([k,z])=>'<dt>'+k+'</dt><dd>'+z+'</dd>').join('');
+ $('legend').innerHTML=palettes[$('mode').selectedIndex].map(([s,c])=>'<span><i style="--c:'+c+'"></i>'+s+'</span>').join('');
+ $('slider').max=limit;$('slider').value=n;$('step').textContent=n+' / '+limit+' pieces';
+ $('prev').disabled=n===1;$('next').disabled=n===limit;
+ for(const id of ['a','both']){const on=id==='a'?limit===27:limit===54;$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',on)}
+ draw();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function go(k){stop();n=Math.max(1,Math.min(k,limit));update()}
+$('a').onclick=()=>{limit=27;go(n)};
+$('both').onclick=()=>{limit=54;go(54)};
+$('slider').oninput=e=>go(+e.target.value);
+$('mode').onchange=update;
+$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+$('play').onclick=()=>{
+ if(timer)return stop();
+ if(n===limit)go(1);
+ $('play').textContent='Pause';timer=setInterval(()=>{n++;update();if(n>=limit)stop()},620);
+};
+document.querySelectorAll('[data-n]').forEach(el=>el.onclick=()=>{const k=+el.dataset.n;if(k>27)limit=54;go(k)});
+function separate(value){
+ apart=value;$('explode').setAttribute('aria-pressed',value);
+ $('explode').classList.toggle('active',value);
+ $('explode').textContent=value?'Rejoin bits':'Separate bits';draw();
+}
+$('explode').onclick=()=>separate(!apart);
+$('reset').onclick=()=>{separate(false);theta=.58;phi=.48;zoom=1;draw()};
+const cv=$('view');let drag;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+cv.onlostpointercapture=()=>drag=null;
+function rotate(x,y){theta+=x;phi=Math.max(-1.54,Math.min(1.54,phi+y));draw()}
+cv.onpointermove=e=>{if(drag){rotate((e.clientX-drag[0])*.011,(e.clientY-drag[1])*.011);drag=[e.clientX,e.clientY]}};
+cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()};
+cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();rotate((e.key==='ArrowRight')*.1-(e.key==='ArrowLeft')*.1,(e.key==='ArrowDown')*.1-(e.key==='ArrowUp')*.1)}};
+new ResizeObserver(draw).observe(cv);update();
+</script>
+</html>
